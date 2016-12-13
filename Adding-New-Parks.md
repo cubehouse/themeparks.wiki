@@ -37,10 +37,20 @@ See other park implementations for examples of how to setup parks further, but t
 
 ## Making HTTP Requests
 
-We use the needle library for making HTTP requests. However, we wrap this in our own mini-library called "HTTP", which helps us with network errors and some automated niceties to make life a little easier (such as parsing JSON for us).
+We use the needle library for making HTTP requests. However, we wrap this in our own mini-library called "HTTP", which helps us with network errors and some automated niceties to make life a little easier (such as parsing JSON for us if we detect a JSON object response).
+
+Each park has a helper function called simply "HTTP". This passes on the park's User-Agent string for you. Call it like so (see docs for all options):
 
 ```
-var HTTP require("../http");
+this.HTTP({
+  url: `http://api.com/waittimes`,
+  data: {
+    token: this[s_sessionToken],
+    date: "now"
+  }
+}).then(function(result) {
+  // use data
+}.bind(this), reject);
 ```
 
 HTTP uses Promises. Usage can be seen through other park implementations or in our documentation ** TODO - add link to docs when they work with GitHub project **
@@ -71,7 +81,7 @@ This will obviously change from park to park, but the core loop should be roughl
 
 You can use ```GetRideObject``` or ```FindRideObject``` to grab ride objects to update them. ```GetRideObject``` will create the ride if it doesn't already exists, whereas ```FindRideObject``` will return null if the ride doesn't exist yet.
 
-In this loop you can also update the ride FastPass status
+In this loop you can also update the ride FastPass status (if the park supports FastPass, make sure you override ```get FastPass()``` so the park is labelled as such)
 ```
 rideObject.FastPass = ride.fast_pass.available;
 ```
