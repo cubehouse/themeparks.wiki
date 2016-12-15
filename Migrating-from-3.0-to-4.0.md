@@ -6,8 +6,6 @@ The API has had a complete rewrite for 4.0. While most of the functions actually
 
 ## Library Name Change
 
-**TBC** - Might change name, might not. We'll see!
-
 The library has changed from wdwJS to themeparks, to better represent the library supporting a bunch of non-WDW parks.
 
 Change
