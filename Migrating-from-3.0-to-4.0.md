@@ -46,3 +46,11 @@ to
 ```
 themeparks.Parks.[PARK ID]
 ```
+
+## Variable/Method name changes
+
+|Previously (wdwJS 3.0)|Now (themeparks 4.0)|
+|:---------------------|:-------------------|
+|park.name|park.Name|
+|park.timezone|park.Timezone|
+|park.supports_ride_schedules|park.SupportsRideSchedules|
