@@ -94,7 +94,7 @@ rideObject.Schedule.SetDate({
 });
 ```
 
-See API docs for more information about how to use the Ride object. ** TODO - link to docs when they're on GitHub **
+See API docs for more information about how to use the Ride object. [https://cubehouse.github.io/themeparks/Ride.html](https://cubehouse.github.io/themeparks/Ride.html)
 
 Note, if you implement ride hours, you should also override the Get property ```SupportsRideSchedules``` so that code using the library can know in advance whether to expect ride schedule data.
 
