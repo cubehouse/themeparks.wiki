@@ -53,7 +53,7 @@ this.HTTP({
 }.bind(this), reject);
 ```
 
-HTTP uses Promises. Usage can be seen through other park implementations or in our documentation ** TODO - add link to docs when they work with GitHub project **
+HTTP uses Promises. Usage can be seen through other park implementations or in the needle documentation. HTTP passes options through to needle.request. [https://github.com/tomas/needle](https://github.com/tomas/needle)
 
 ## Implementing Wait Times
 
