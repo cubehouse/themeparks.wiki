@@ -98,7 +98,7 @@ See API docs for more information about how to use the Ride object. [https://cub
 
 Note, if you implement ride hours, you should also override the Get property ```SupportsRideSchedules``` so that code using the library can know in advance whether to expect ride schedule data.
 
-Schedule data can be set using the ```Schedule``` object belonging to each Park object. Documentation on getting and setting dates is available here [https://cubehouse.github.io/wdwJS/Schedule.html](https://cubehouse.github.io/wdwJS/Schedule.html)
+Schedule data can be set using the ```Schedule``` object belonging to each Park object. Documentation on getting and setting dates is available here [https://cubehouse.github.io/themeparks/Schedule.html](https://cubehouse.github.io/themeparks/Schedule.html)
 
 ```
 // override ride schedule getter to state this park supports ride schedules
