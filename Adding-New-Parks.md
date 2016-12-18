@@ -109,6 +109,8 @@ get SupportsRideSchedules() {
 
 ## Implement Park Opening Hours
 
+To implement park opening times, create a function in your new class called "FetchOpeningTimes". This should return a Promise, which will resolve and reject with no additional arguments based on whether it was successful.
+
 The schedule data for each park is contained in this.Schedule.
 
 After fetching opening hours from the API, call this.Schedule for each date or date-range you have. For example:
