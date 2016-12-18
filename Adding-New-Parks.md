@@ -106,3 +106,32 @@ get SupportsRideSchedules() {
     return true;
 }
 ```
+
+## Implement Park Opening Hours
+
+The schedule data for each park is contained in this.Schedule.
+
+After fetching opening hours from the API, call this.Schedule for each date or date-range you have. For example:
+
+```
+this.Schedule.SetDate({
+  date: Moment(openingTime.date, "YYYY-MM-DD", this.Timezone),
+  openingTime: Moment(openingTime.open, "YYY-MM-DDTHH:mm:ss", this.Timezone),
+  openingTime: Moment(openingTime.close, "YYY-MM-DDTHH:mm:ss", this.Timezone),
+  type: "Operating"
+});
+```
+
+You can also set ranges of dates in one go with SetRange. For example:
+```
+for (var i = 0, sched; sched = openingTimes[i++];) {
+  this.Schedule.SetRange({
+    startDate: Moment.tz(sched.from, "YYYY-MM-DD", this.Timezone),
+    endDate: Moment.tz(sched.until, "YYYY-MM-DD", this.Timezone),
+    openingTime: Moment(sched.start, "HH:mm"),
+    closingTime: Moment(sched.end, "HH:mm")
+  });
+}
+```
+
+See already implemented parks for good examples of various ways of setting this. Also the documentation provides good descriptions of what you can pass into SetDate and SetRange. [Themeparks Schedule Documentation](https://cubehouse.github.io/themeparks/Schedule.html)
