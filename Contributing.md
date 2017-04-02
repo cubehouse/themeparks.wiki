@@ -1,7 +1,5 @@
 # Contributing Guide
 
-**This guide refers to version 4.0 of the library, which is still in development**
-
 ## Style Guide
 
 We use js-beautify to help simplify our code style.
