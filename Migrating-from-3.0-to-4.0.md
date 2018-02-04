@@ -1,7 +1,5 @@
 # Migrating from 3.0 to 4.0
 
-**4.0 isn't released yet. This guide may change before release**
-
 The API has had a complete rewrite for 4.0. While most of the functions actually behave the same, there are some minor differences you'll need to know about if you wish to migrate to version 4.0.
 
 ## Library Name Change
