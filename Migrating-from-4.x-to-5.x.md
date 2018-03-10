@@ -21,3 +21,21 @@ Key changes:
 
 |Previously (themeparks 4.x)|Now (themeparks 5.x)|
 |:---------------------|:-------------------|
+|themeparks.Settings.ProxyURL|Please see "[Using a Proxy](#using-a-proxy)" below|
+
+
+# Using a Proxy
+
+Beforehand, you would set a proxy URL using themeparks.Settings.ProxyURL. This caused the library to create a new proxy agent for every HTTP request, which is inefficient. This also has the benefit of not having to include the proxy libraries as a dependency of themeparks, keeping the library as small as possible for users who don't need proxy support.
+
+In 5.x.x, you must now make the proxy agent yourself and pass it to each park object you create as part of it's constructor.
+
+For example:
+
+```
+const SocksProxy = require("socks-proxy-agent");
+const MyProxy = new SocksProxy("socks://socks-proxy-host", true);
+const Park = new themeparks.Parks.ThorpePark({
+    proxyAgent: MyProxy
+});
+```
