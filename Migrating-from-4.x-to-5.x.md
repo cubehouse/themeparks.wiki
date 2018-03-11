@@ -24,6 +24,7 @@ Key changes:
 |themeparks.Settings.ProxyURL|Please see "[Using a Proxy](#using-a-proxy)" below|
 |Park.TimeNow()|Replaced with Moment object Park.Now - use Park.Now.format("YYYY-MM-DDTHH:mm:ssZ") for old behaviour|
 |Park.DateNow()|Replaced with Moment object Park.Now - use Park.Now.format("YYYY-MM-DD") for old behaviour|
+|Park.Location|All methods and properties on this object are now on the Park object itself. Eg. replace Park.Location.Longitude with Park.Longitude|
 
 
 # Using a Proxy
