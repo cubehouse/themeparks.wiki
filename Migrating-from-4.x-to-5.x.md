@@ -22,6 +22,9 @@ Key changes:
 |Previously (themeparks 4.x)|Now (themeparks 5.x)|
 |:---------------------|:-------------------|
 |themeparks.Settings.ProxyURL|Please see "[Using a Proxy](#using-a-proxy)" below|
+|themeparks.Settings.DefaultCacheTime|themeparks.Settings.DefaultCacheLength|
+|themeparks.Settings.DefaultCacheWaitTimesLength|themeparks.Settings.CacheWaitTimesLength|
+|themeparks.Settings.DefaultCacheOpeningTimesLength|themeparks.Settings.CacheOpeningTimesLength|
 |Park.TimeNow()|Replaced with Moment object Park.Now - use Park.Now.format("YYYY-MM-DDTHH:mm:ssZ") for old behaviour|
 |Park.DateNow()|Replaced with Moment object Park.Now - use Park.Now.format("YYYY-MM-DD") for old behaviour|
 |Park.Location|All methods and properties on this object are now on the Park object itself. Eg. replace Park.Location.Longitude with Park.Longitude|
