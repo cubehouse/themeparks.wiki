@@ -2,8 +2,10 @@ The API has had a significant overhaul for 5.x.
 
 Key changes:
 * No longer back-compiling for older versions of Node.JS
-  * Now requires Node 6 or above (prior versions are no longer officially supported https://github.com/nodejs/Release#release-schedule)
+  * Now requires Node 6 or above (prior versions of Node.JS are no longer supported https://github.com/nodejs/Release#release-schedule)
   * Removed dependency on source-map library and babel for compiling down to pre-ES6 JavaScript
+* Key functions are now only available as Promises
+  * Legacy (err, data) format now removed
 * Requires a local SQLite database
   * This will be setup automatically in Node's current working directory. Can also be supplied a custom location
   * Based on analysing projects using this library, no known projects are utilising caching
