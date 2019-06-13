@@ -11,8 +11,6 @@ Key changes:
   * Based on analysing projects using this library, no known projects are utilising caching
   * Because caching isn't being used, theme park servers are being queried significantly more than is needed by users of this library
   * Recent changes to the Walt Disney World API also requires a consistent park data state to be maintained
-* New Resort objects
-  * Groups multiple parks under a single Resort object, for easier automated grouping of parks by resort
 * Stricter Park Instantiation
   * A common pattern seen in projects using themeparks is to re-construct the park object every single time wait data is requested, rather than construct once and keep in-memory
   * Re-constructing park objects will slow down fetching updates, as the library will pointlessly re-fetch all park data every time it is re-constructed
