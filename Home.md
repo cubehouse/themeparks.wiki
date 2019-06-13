@@ -1,1 +1,1 @@
-Welcome to the wdwJS wiki!
+Welcome to the themeparks JS library wiki!
