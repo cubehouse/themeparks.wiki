@@ -1,15 +1,44 @@
-# Warning
+All parks supported in the library must support both getting wait times and park opening times at a minimum.
 
-This page is out-of-date. Please update this for version 5.0
+# Setting Up For Development
+
+## Recommended IDE
+
+It is recommended to use VSCode for development on themeparks, but any IDE that can support running eslint is fine.
+
+## Linters
+
+We use eslint on themeparks. This helps to keep a relatively consistent coding style throughout.
+
+Our eslint settings are in .eslintrc.json in the main branch. VSCode should be able to automatically use this to highlight lint errors.
+
+Pull requests will be automatically tested against eslint and will fail any merge attempt if they are not linter error free.
+
+## Test Commands
+
+There are various tests available in the library.
+
+* Offline Test
+  * npm run test
+  * This will test the library syntax and core systems to ensure they still behave as expected
+* Online Test
+  * PARKID=[PARK ID] PRINTDATA=true NODE_DEBUG=themeparks npm run testonline
+  * This will test getting wait times and opening times for the supplied park
+* Run eslint
+  * npm run lint
+  * This will run eslint against the project and return any errors found
 
 # Supporting New Parks
 
 ## Directory & File Naming
 
-To implement a new park, you'll want to create a new directory inside the lib/ folder of the source code.
-For example, I am implementing the Universal Studios parks, so I've made a new folder called "universal" inside lib/. If this were a single park that shares no common API with any other park, I might choose to actually add this to the misc/ directory in lib/, instead of creating a whole new directory for just one park.
+To implement a new park, you'll want to create a new directory inside the lib/ folder of the source code matching the park's name (or group name).
+For example, I am implementing the Universal Studios parks, so I've made a new folder called "universal" inside lib/. If this were a single park that shares no common API with any other park, I would name the directory after the park itself, eg. europapark.
 
-Since the API I'm implementing actually supports multiple parks, I've decided to create an index.js file that will implement the core park APIs. Then I will create new separate scripts for each park that inherits from that to implement each park's setup.
+Avoid using index.js, so that it is easier to debug and find the correct file when developing and maintaining the library.
+If you are developing a base class that multiple parks will use, call the base class something like "universalparkbase.js" or similar.
+
+If unsure, look at the existing parks in the lib/ directory for examples.
 
 ## Script Setup
 
@@ -17,16 +46,16 @@ Each park should extend the core Park object and override the constructor. Call 
 
 ```
 // include core Park class
-var Park = require("../park");
+const Park = require('../park');
 
 /**
- * Implements the Universal API framework. All UNiversal parks use this one API.
+ * Implements the Universal API framework. All Universal parks use this one API.
  * @class
  * @extends Park
  */
 class UniversalPark extends Park {
     constructor(options = {}) {
-        options.name = options.name || "Universal Park";
+        options.name = options.name || 'Universal Park';
 
         // inherit from base class
         super(options);
@@ -47,14 +76,14 @@ Each park has a helper function called simply "HTTP". This passes on the park's 
 
 ```
 this.HTTP({
-  url: `http://api.com/waittimes`,
+  url: 'http://api.com/waittimes',
   data: {
     token: this[s_sessionToken],
-    date: "now"
+    date: 'now'
   }
-}).then(function(result) {
+}).then((result) => {
   // use data
-}.bind(this), reject);
+});
 ```
 
 HTTP uses Promises. Usage can be seen through other park implementations or in the needle documentation. HTTP passes options through to needle.request. [https://github.com/tomas/needle](https://github.com/tomas/needle)
@@ -68,48 +97,32 @@ Once your FetchWaitTimes function has fetched the wait time data it needs, you'l
 
 An example loop is below:
 ```
-for(var i=0; ride; ride=waitTimeData[i++];)
-{
+waitTimeData.forEach((ride) => {
     // get the ride object for updating (if this ride doesn't exist, it'll automatically make a new one)
-    var rideObject = this.GetRideObject({
-        id: ride.id,
+    this.UpdateRide(ride.id, {
         name: ride.name,
+        waitTime: ride.wait_time || -1,
     });
-
-    // set/update the WaitTime (-1 means closed)
-    rideObject.WaitTime = ride.wait_time || -1;
-}
+});
 ```
 
 This will obviously change from park to park, but the core loop should be roughly the same.
 
-You can use ```GetRideObject``` or ```FindRideObject``` to grab ride objects to update them. ```GetRideObject``` will create the ride if it doesn't already exists, whereas ```FindRideObject``` will return null if the ride doesn't exist yet.
-
 In this loop you can also update the ride FastPass status (if the park supports FastPass, make sure you override ```get FastPass()``` so the park is labelled as such)
+
+You can also apply arbitrary meta data to each ride, in case you wish to record park-specific data that doesn't otherwise fit the data structures the library provides.
 ```
-rideObject.FastPass = ride.fast_pass.available;
-```
-or the ride opening hours
-```
-rideObject.Schedule.SetDate({
-    date: scheduleData.date,
-    openingTime: scheduleData.openingTime,
-    closingTime: scheduleData.closingTime,
+this.UpdateRide(ride.id, {
+    name: ride.name,
+    waitTime: ride.wait_time || -1,
+    fastPass: ride.fastPassAvailable,
+    meta: {
+        singleRider: ride.hasSingleRiderQueue,
+    }
 });
 ```
 
 See API docs for more information about how to use the Ride object. [https://cubehouse.github.io/themeparks/Ride.html](https://cubehouse.github.io/themeparks/Ride.html)
-
-Note, if you implement ride hours, you should also override the Get property ```SupportsRideSchedules``` so that code using the library can know in advance whether to expect ride schedule data.
-
-Schedule data can be set using the ```Schedule``` object belonging to each Park object. Documentation on getting and setting dates is available here [https://cubehouse.github.io/themeparks/Schedule.html](https://cubehouse.github.io/themeparks/Schedule.html)
-
-```
-// override ride schedule getter to state this park supports ride schedules
-get SupportsRideSchedules() {
-    return true;
-}
-```
 
 ## Implement Park Opening Hours
 
@@ -121,23 +134,23 @@ After fetching opening hours from the API, call this.Schedule for each date or d
 
 ```
 this.Schedule.SetDate({
-  date: Moment(openingTime.date, "YYYY-MM-DD", this.Timezone),
-  openingTime: Moment(openingTime.open, "YYY-MM-DDTHH:mm:ss", this.Timezone),
-  openingTime: Moment(openingTime.close, "YYY-MM-DDTHH:mm:ss", this.Timezone),
+  date: Moment.tz(openingTime.date, "YYYY-MM-DD", this.Timezone),
+  openingTime: Moment.tz(openingTime.open, "YYY-MM-DDTHH:mm:ss", this.Timezone),
+  openingTime: Moment.tz(openingTime.close, "YYY-MM-DDTHH:mm:ss", this.Timezone),
   type: "Operating"
 });
 ```
 
 You can also set ranges of dates in one go with SetRange. For example:
 ```
-for (var i = 0, sched; sched = openingTimes[i++];) {
+openingTimes.forEach((sched) => {
   this.Schedule.SetRange({
     startDate: Moment.tz(sched.from, "YYYY-MM-DD", this.Timezone),
     endDate: Moment.tz(sched.until, "YYYY-MM-DD", this.Timezone),
-    openingTime: Moment(sched.start, "HH:mm"),
-    closingTime: Moment(sched.end, "HH:mm")
+    openingTime: Moment.tz(sched.start, "HH:mm", this.Timezone),
+    closingTime: Moment.tz(sched.end, "HH:mm", this.Timezone)
   });
-}
+});
 ```
 
 See already implemented parks for good examples of various ways of setting this. Also the documentation provides good descriptions of what you can pass into SetDate and SetRange. [Themeparks Schedule Documentation](https://cubehouse.github.io/themeparks/Schedule.html)
